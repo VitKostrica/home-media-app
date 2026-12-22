@@ -876,3 +876,26 @@
         gap: 14px;
     }
 }
+
+/* 1440p (2560x1440) PC layout - more compact, keep 1080p TV layout unchanged */
+@media (min-width: 2200px) {
+    .media-grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .continue-watching-view .media-grid {
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .media-section-wrap:not(.continue-watching-view) .media-grid .media-item-wrapper.focused:nth-child(8n + 1),
+    .continue-watching-view .media-grid .media-item-wrapper.focused:nth-child(9n + 1) {
+        transform-origin: left center;
+    }
+
+    .media-section-wrap:not(.continue-watching-view) .media-grid .media-item-wrapper.focused:nth-child(8n),
+    .continue-watching-view .media-grid .media-item-wrapper.focused:nth-child(9n) {
+        transform-origin: right center;
+    }
+}
