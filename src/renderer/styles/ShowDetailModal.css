@@ -243,6 +243,8 @@
     display: flex;
     align-items: stretch;
     gap: 0;
+    min-height: 90px;
+    flex-shrink: 0;
     background-color: rgba(255, 255, 255, 0.055);
     border-radius: 12px;
     overflow: hidden;
