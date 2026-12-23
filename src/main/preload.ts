@@ -1,4 +1,9 @@
-import { contextBridge, ipcRenderer } from 'electron'
+import { contextBridge, ipcRenderer, IpcRendererEvent } from 'electron'
+
+type IpcListener = (...args: any[]) => void
+type WrappedListener = (event: IpcRendererEvent, ...args: any[]) => void
+
+const listenerMap = new Map<string, Map<IpcListener, WrappedListener>>()
 
 contextBridge.exposeInMainWorld('electron', {
     close: () => ipcRenderer.invoke('app:close'),
@@ -46,11 +51,25 @@ contextBridge.exposeInMainWorld('electron', {
         getLocalImagePath: (itemId: string) => ipcRenderer.invoke('file:get-local-image', itemId),
     },
 
-    on: (channel: string, listener: (...args: any[]) => void) => {
-        ipcRenderer.on(channel, (_, ...args) => listener(...args))
+    on: (channel: string, listener: IpcListener) => {
+        const wrapped: WrappedListener = (_, ...args) => listener(...args)
+        ipcRenderer.on(channel, wrapped)
+        return () => {
+            ipcRenderer.off(channel, wrapped)
+        }
     },
 
-    off: (channel: string, listener: (...args: any[]) => void) => {
-        ipcRenderer.off(channel, listener as any)
+    off: (channel: string, listener: IpcListener) => {
+        const channelMap = listenerMap.get(channel)
+        const wrapped = channelMap?.get(listener)
+        if (wrapped) {
+            ipcRenderer.off(channel, wrapped)
+            channelMap!.delete(listener)
+            if (channelMap!.size === 0) {
+                listenerMap.delete(channel)
+            }
+        } else {
+            ipcRenderer.off(channel, listener as any)
+        }
     },
 })

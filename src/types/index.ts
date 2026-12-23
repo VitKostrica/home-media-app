@@ -97,7 +97,7 @@ export interface ElectronAPI {
         get: () => Promise<AppConfig>
         set: (config: Partial<AppConfig>) => Promise<void>
     }
-    on: (channel: string, listener: (...args: any[]) => void) => void
+    on: (channel: string, listener: (...args: any[]) => void) => () => void
     off: (channel: string, listener: (...args: any[]) => void) => void
 }
 
