@@ -52,14 +52,10 @@ const ContinueWatchingScreen: React.FC<ContinueWatchingScreenProps> = ({ onNavig
             fetchItems()
         }
 
-        if (window.electron) {
-            window.electron.on?.('player:stopped', handlePlayerStopped)
-        }
+        const unsubscribe = window.electron?.on?.('player:stopped', handlePlayerStopped)
 
         return () => {
-            if (window.electron) {
-                window.electron.off?.('player:stopped', handlePlayerStopped)
-            }
+            unsubscribe?.()
         }
     }, [])
 

@@ -96,11 +96,11 @@ function resolveItemPath(itemPath: string | undefined, itemType: MappedItem['typ
 
     const config = getConfig()
     if (itemType === 'movie' && config.moviesBasePath) {
-        return mapToLibraryBase(itemPath, config.moviesBasePath, ['movies'])
+        return mapToLibraryBase(itemPath, config.moviesBasePath, ['movies', 'filmy'])
     }
 
     if ((itemType === 'series' || itemType === 'season' || itemType === 'episode') && config.showsBasePath) {
-        return mapToLibraryBase(itemPath, config.showsBasePath, ['shows', 'tv', 'series'])
+        return mapToLibraryBase(itemPath, config.showsBasePath, ['shows', 'tv', 'series', 'serialy'])
     }
 
     return itemPath
